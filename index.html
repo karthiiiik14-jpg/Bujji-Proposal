@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Bujji</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #fff5f8;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 600px;
+      padding: 20px 25px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      text-align: center;
+      margin-top: 20px;
+    }
+    img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    h1, h2 {
+      margin: 0 0 12px;
+    }
+    .stage-text {
+      margin: 10px 0 20px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .nav {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    button {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      background: #ff4f8b;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #ffd0e0;
+      cursor: default;
+    }
+    .emoji {
+      font-size: 40px;
+      margin: 10px 0;
+    }
+    .small-note {
+      font-size: 11px;
+      margin-top: 12px;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Continuous Music -->
+<div class="music-box" style="width:100%; max-width:600px; margin-top:10px;">
+<iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media"
+src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A709845520&color=%23ff5500&auto_play=true&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
+</div>
+
+<div class="container">
+  <h1>For You, Bujji 💖</h1>
+  <img id="stage-photo" src="" style="display:none;">
+  <h2 id="stage-title">Stage 1: Your Day</h2>
+  <div class="emoji" id="stage-emoji">🎂</div>
+  <div class="stage-text" id="stage-text"></div>
+
+  <div class="nav">
+    <button id="prevBtn" disabled>Previous</button>
+    <button id="nextBtn">Next</button>
+  </div>
+
+  <div class="small-note">
+    Made with love by Kaithik, only for Dhanya.
+  </div>
+</div>
+
+<script>
+  const stages = [
+    {
+      title: "Stage 1: Your Day",
+      emoji: "🎂",
+      photo: "",
+      text:
+`Happy Birthday, my Bujji.
+I’ve been dreaming of this 3rd September for a long time.
+Today is your day, and I just want you to smile.`
+    },
+
+    {
+      title: "Stage 2: My First Letter",
+      emoji: "💌",
+      photo: "attachments/Wm4SEvQYaxPV6QAy8rgok.jpeg",
+      text:
+`Hi Buii,
+Happy Birthday, I have dreamt many years ago this would happen. Don’t think many years like when I see you in the university for the first time. I want a daughter like you. I felt you are my future wife. It started on May 21st. It continues. I love you so much. I know you got hurt.
+Sorry still I love you so much. I don’t know what to tell. I know how many papers are wasted to tell my feelings. It’s sad but it is true. If it is movie dialogue I understand the thought of director. I filled you with every inch of my heart. I think about you always. I wait for your call. I always pray to god to give you to me. Don’t laugh to my grammar mistakes. When I see you my heart with full of joy. When you finish your lunch I will get disappoint. I like to tell you eat slowly. Speak with me some more time. I am dying here to talk with you. But I stop myself.`
+    },
+
+    {
+      title: "Stage 3: My Second Letter",
+      emoji: "💗",
+      photo: "",
+      text:
+`Please give me a chance Bujji. Don’t consider me as begging. I love you so much. I never disappoint you from my side. I will be loyal to you. I will speak always truth. You will be my choice. You are my choice in everything.
+
+We build for life together. We grow together. I want to be with you everytime and I want to see you. I want to listen to you.
+
+I know you don’t have feelings for me I know that. I pray to god everyday please give some feelings on me to Dhanya. Then she will love me like me. I want you. I want you. Don’t get serious after reading this letter. I love you Bujji. Please please give me a chance my heroine. Happy Birthday Bujji.
+
+Don’t think I am mature while writing this love letter. My inner child wrote this.
+
+– Kaithik`
+    },
+
+    {
+      title: "Stage 4: My Promise",
+      emoji: "🤍",
+      photo: "",
+      text:
+`I will be loyal to you.
+I will protect you.
+I will stand with you.
+I will grow with you.
+I will love you every single day.`
+    },
+
+    {
+      title: "Stage 5: Cake & Ring",
+      emoji: "🎂💍",
+      photo: "",
+      text:
+`A birthday cake for my heroine 🎂
+A ring for my future wife 💍`
+    },
+
+    {
+      title: "Stage 6: My Question",
+      emoji: "💍❤️",
+      photo: "",
+      text:
+`Dhanya, my Bujji…
+Will you be mine?`
+    }
+  ];
+
+  let current = 0;
+  const titleEl = document.getElementById("stage-title");
+  const emojiEl = document.getElementById("stage-emoji");
+  const textEl = document.getElementById("stage-text");
+  const photoEl = document.getElementById("stage-photo");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  function renderStage() {
+    const s = stages[current];
+    titleEl.textContent = s.title;
+    emojiEl.textContent = s.emoji;
+    textEl.textContent = s.text;
+
+    if (s.photo) {
+      photoEl.src = s.photo;
+      photoEl.style.display = "block";
+    } else {
+      photoEl.style.display = "none";
+    }
+
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === stages.length - 1;
+  }
+
+  prevBtn.addEventListener("click", () => {
+    if (current > 0) {
+      current--;
+      renderStage();
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (current < stages.length - 1) {
+      current++;
+      renderStage();
+    }
+  });
+
+  renderStage();
+</script>
+
+</body>
+</html>
